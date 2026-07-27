@@ -9,6 +9,11 @@ export class LoginPage {
     async open() { 
         await this.page.goto("https://www.saucedemo.com/"); 
     }
+    
+    getErrorMessage() {
+    return this.page.getByTestId("error");
+}
+
 
     async login(username : string , password : string){
         await this.page
@@ -19,6 +24,7 @@ export class LoginPage {
         .getByPlaceholder("Password")
         .fill(password) ;
 
+        
         await this.page
         .getByRole("button" , {
             name : "Login"
