@@ -27,13 +27,37 @@ export class InventoryPage {
         .click() ; 
     }*/
     
-async goToCart () {
-    await this.page.locator("[data-test='shopping-cart-link']").click() 
+async goToCart() {
+    await this.page.locator("[data-test='shopping-cart-link']").click();
+}
+
+getCartBadge() {
+    return this.page.locator("[data-test='shopping-cart-link']");
+}
+
+getInventoryItems() {
+    return this.page.locator(".inventory_item");
+}
+
+getPageTitle(){
+    return this.page.locator("[data-test='title']")
+}
+
+// // get The name of items
+// getCartItemNames(){
+//     return this.page.locator(".cart_item .inventory_item_name").allTextContents();
+// }
+
+getSortDropdown() {
+    return this.page.locator(".product-sort-container").allTextContents();
+
+}
+
+sortProducts(){
+    return this.page.getByTestId("product-sort-container").allTextContents();
+}
+
 }
 
 
-async getCartCount() {
-    return await this.page.locator("[data-test='shopping-cart-badge']").textContent();
-}
 
-}
